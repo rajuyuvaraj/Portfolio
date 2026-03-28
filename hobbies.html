@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Hobbies & Gallery | Yuva Raj M</title>
+  <meta content="Photography, hobbies, and personal gallery - Yuva Raj M" name="description"/>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Instagram Embed Script -->
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-dark': '#080c14',
+            'brand-accent-blue': '#50b4ff',
+            'brand-accent-mint': '#50ffa0',
+            'brand-accent-amber': '#ffb450',
+            'brand-primary': '#b452ff',
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            heading: ['Syne', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          borderRadius: {
+            'custom': '1rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style data-purpose="global-styles">
+    body {
+      background-color: #080c14;
+      color: #ffffff;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Grid Lines Background */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(80, 180, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(80, 180, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Custom Cursor */
+    #cursor-glow {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(180, 82, 255, 0.15) 0%, rgba(8, 12, 20, 0) 70%);
+      pointer-events: none;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    /* Dot Cursor */
+    #cursor {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.15s ease;
+    }
+
+    /* Ring Cursor */
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(79, 156, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Enhanced Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg,
+        rgba(80, 180, 255, 0.2),
+        rgba(255, 255, 255, 0.05),
+        rgba(80, 255, 160, 0.1)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-8px);
+    }
+
+    /* Gallery Grid Items */
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+      aspect-ratio: 1;
+      cursor: pointer;
+      group: 'gallery';
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(80, 180, 255, 0.3), rgba(80, 255, 160, 0.2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Smooth scrolling for sections */
+    section {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Instagram Embed Styles */
+    .instagram-embed {
+      max-width: 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cursor Elements -->
+  <div id="cursor-glow"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 border-b border-brand-accent-blue/10 bg-brand-dark/80 backdrop-blur-md px-4 md:px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="Landing page..html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <div class="size-7 md:size-8 bg-brand-accent-blue rounded-lg flex items-center justify-center text-brand-dark font-bold text-xs md:text-sm">Y</div>
+        <span class="font-heading text-lg md:text-xl tracking-tighter hidden sm:inline">YM_</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-mono text-xs md:text-sm uppercase tracking-wider">
+        <a href="Landing page..html#projects" class="hover:text-brand-accent-blue transition-colors">Projects</a>
+        <a href="projects.html" class="hover:text-brand-accent-blue transition-colors">Full Portfolio</a>
+        <a href="Landing page..html#experience" class="hover:text-brand-accent-blue transition-colors">Experience</a>
+        <a href="Landing page..html#contact" class="hover:text-brand-accent-blue transition-colors">Contact</a>
+      </nav>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn-hobbies" class="md:hidden text-brand-accent-blue hover:text-brand-accent-mint transition-colors" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <a href="Landing page..html" class="hidden md:block px-4 lg:px-6 py-2 border border-brand-accent-blue text-brand-accent-blue font-mono text-xs md:text-sm rounded-lg hover:bg-brand-accent-blue hover:text-brand-dark transition-all duration-300">
+        Back
+      </a>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu-hobbies" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-md border-b border-brand-accent-blue/20">
+      <nav class="flex flex-col gap-4 p-6 font-mono text-sm">
+        <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#projects">Projects</a>
+        <a class="hover:text-brand-accent-blue transition-colors" href="projects.html">Full Portfolio</a>
+        <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#experience">Experience</a>
+        <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#contact">Contact</a>
+        <a class="inline-block px-6 py-2 border border-brand-accent-blue text-brand-accent-blue rounded-lg font-mono text-sm hover:bg-brand-accent-blue hover:text-brand-dark transition-all" href="Landing page..html">
+          Back to Portfolio
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-12 md:py-16 px-4 md:px-6 text-center border-b border-brand-accent-blue/10">
+    <div class="max-w-4xl mx-auto">
+      <span class="font-mono text-brand-accent-mint tracking-widest text-xs md:text-sm uppercase">// Hobbies & Gallery</span>
+      <h1 class="font-heading text-3xl sm:text-4xl md:text-7xl mt-3 md:mt-4 mb-4 md:mb-6">Life Beyond Code</h1>
+      <p class="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto">A glimpse into my creative pursuits, photography, and moments that inspire me</p>
+    </div>
+  </section>
+
+  <!-- Grid Background -->
+  <div class="grid-bg fixed inset-0 pointer-events-none -z-10"></div>
+
+  <!-- Hobbies Overview Section -->
+  <section class="py-16 md:py-24 px-4 md:px-6 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 mb-12 md:mb-20">
+      <!-- Photography -->
+      <div class="glass-card p-8 rounded-2xl border border-brand-accent-blue/20">
+        <div class="w-12 h-12 bg-brand-accent-blue/20 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-brand-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h3 class="font-heading text-2xl mb-3 text-brand-accent-blue">Photography</h3>
+        <p class="text-gray-300 leading-relaxed">Capturing moments through my lens. From architecture to nature, I explore the visual world and document stories that resonate with me.</p>
+      </div>
+
+      <!-- Travel -->
+      <div class="glass-card p-8 rounded-2xl border border-brand-accent-mint/20">
+        <div class="w-12 h-12 bg-brand-accent-mint/20 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-brand-accent-mint" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+          </svg>
+        </div>
+        <h3 class="font-heading text-2xl mb-3 text-brand-accent-mint">Travel & Exploration</h3>
+        <p class="text-gray-300 leading-relaxed">Discovering new places and cultures. Each journey is an opportunity to learn, grow, and create lasting memories with friends and family.</p>
+      </div>
+
+      <!-- Creative Pursuits -->
+      <div class="glass-card p-8 rounded-2xl border border-brand-primary/20">
+        <div class="w-12 h-12 bg-brand-primary/20 rounded-lg flex items-center justify-center mb-4">
+          <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.5a2 2 0 00-1 3.75A4 4 0 0010 21H7z"></path>
+          </svg>
+        </div>
+        <h3 class="font-heading text-2xl mb-3 text-brand-primary">Creative Projects</h3>
+        <p class="text-gray-300 leading-relaxed">From digital art to experimental coding projects. I enjoy exploring creative intersections between technology and visual expression.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Feed Section -->
+  <section class="py-16 md:py-24 px-4 md:px-6 max-w-6xl mx-auto">
+    <div class="mb-12 md:mb-16 text-center">
+      <h2 class="font-heading text-3xl md:text-5xl mb-3 md:mb-4">My Instagram Moments</h2>
+      <p class="text-gray-400 text-sm md:text-lg mb-6 md:mb-8">Follow me on Instagram for daily updates, stories, and behind-the-scenes content</p>
+      <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="inline-flex items-center gap-2 px-6 md:px-8 py-2 md:py-3 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white font-heading font-bold text-sm md:text-base rounded-lg hover:scale-105 transition-transform">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.322a1.44 1.44 0 110-2.881 1.44 1.44 0 010 2.881z"/>
+        </svg>
+        <span>Follow on Instagram</span>
+      </a>
+    </div>
+
+    <!-- Instagram Feed Grid -->
+    <div id="instagram-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Instafeed will load here -->
+      <div class="col-span-full text-center py-12">
+        <p class="text-gray-400 font-mono mb-4">Loading Instagram feed...</p>
+        <div class="w-8 h-8 border-2 border-brand-accent-blue border-t-transparent rounded-full animate-spin mx-auto"></div>
+      </div>
+    </div>
+
+    <!-- Direct Instagram Embed Alternative -->
+    <div class="mt-20 text-center">
+      <h3 class="font-heading text-2xl mb-8">Latest Posts</h3>
+      <p class="text-gray-400 text-sm mb-8 font-mono">View more on Instagram →</p>
+      <div class="flex justify-center">
+        <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="glass-card p-8 rounded-2xl border border-brand-accent-mint/30 max-w-md hover:border-brand-accent-mint transition-all">
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <svg class="w-8 h-8 text-brand-accent-mint" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+            </svg>
+            <span class="font-heading text-xl text-brand-accent-mint">@random_stories011</span>
+          </div>
+          <p class="text-gray-300 mb-6">Explore more photos, stories, and creative content on my Instagram profile</p>
+          <div class="flex items-center justify-center gap-2 text-brand-accent-mint font-mono text-sm">
+            Visit Profile
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- More Hobbies Section -->
+  <section class="py-16 md:py-24 px-4 md:px-6 max-w-6xl mx-auto border-t border-brand-accent-blue/10">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="font-heading text-3xl md:text-5xl mb-3 md:mb-4">Other Interests</h2>
+      <p class="text-gray-400 text-base md:text-lg">Things I love doing outside of development</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div class="glass-card p-6 rounded-xl border border-brand-accent-blue/20 text-center">
+        <div class="text-4xl mb-3">🎮</div>
+        <h3 class="font-heading text-lg mb-2">Gaming</h3>
+        <p class="text-gray-400 text-sm">Strategy games and competitive gaming</p>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border border-brand-accent-mint/20 text-center">
+        <div class="text-4xl mb-3">🏃</div>
+        <h3 class="font-heading text-lg mb-2">Sports</h3>
+        <p class="text-gray-400 text-sm">Cricket, badminton, and fitness</p>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border border-brand-accent-amber/20 text-center">
+        <div class="text-4xl mb-3">🎬</div>
+        <h3 class="font-heading text-lg mb-2">Movies & Cinema</h3>
+        <p class="text-gray-400 text-sm">Film analysis and cinematography</p>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border border-brand-primary/20 text-center">
+        <div class="text-4xl mb-3">📚</div>
+        <h3 class="font-heading text-lg mb-2">Reading</h3>
+        <p class="text-gray-400 text-sm">Tech blogs, sci-fi, and biographies</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 md:py-24 px-4 md:px-6 border-t border-brand-accent-blue/10 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-3xl md:text-5xl mb-4 md:mb-6">Let's Connect</h2>
+      <p class="text-gray-400 text-base md:text-lg mb-8 md:mb-10">Follow me on Instagram or reach out via email to discuss collaborations, projects, or just to chat!</p>
+      <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+        <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 text-white font-heading font-bold text-sm md:text-base rounded-xl hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+          </svg>
+          <span>Follow on Instagram</span>
+        </a>
+        <a href="Landing page..html#contact" class="inline-flex items-center justify-center gap-2 px-6 md:px-8 py-3 md:py-4 bg-brand-accent-blue/20 border border-brand-accent-blue text-brand-accent-blue font-heading font-bold text-sm md:text-base rounded-xl hover:bg-brand-accent-blue/30 transition-all">
+          <span>Get in Touch</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-gray-700">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div>
+        <p class="font-heading text-xl mb-2">YM_</p>
+        <p class="font-mono text-sm text-gray-500">AI/ML Developer & Creative Explorer</p>
+      </div>
+      <div class="flex gap-8 font-mono text-xs uppercase text-gray-500">
+        <a href="Landing page..html" class="hover:text-brand-accent-blue transition-colors">Portfolio</a>
+        <a href="projects.html" class="hover:text-brand-accent-blue transition-colors">Projects</a>
+        <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="hover:text-brand-accent-blue transition-colors">Instagram</a>
+      </div>
+      <div class="text-gray-600 font-mono text-xs">
+        © 2026 · Yuva Raj M
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cursor Script -->
+  <script data-purpose="mobile-menu-toggle">
+    // Mobile menu toggle for hobbies page
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn-hobbies');
+    const mobileMenu = document.getElementById('mobile-menu-hobbies');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close menu when a link is clicked
+      const menuLinks = mobileMenu.querySelectorAll('a');
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+  </script>
+  <script data-purpose="custom-cursor">
+    const cursor = document.getElementById('cursor');
+    const cursorGlow = document.getElementById('cursor-glow');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    });
+
+    const interactiveElements = document.querySelectorAll('a, button, input, textarea, [role="button"]');
+    interactiveElements.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(0.5)';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        cursorGlow.style.width = '600px';
+        cursorGlow.style.height = '600px';
+      });
+
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursorGlow.style.width = '400px';
+        cursorGlow.style.height = '400px';
+      });
+    });
+  </script>
+
+  <!-- Instagram Feed Loader -->
+  <script src="https://cdn.jsdelivr.net/npm/instafeed.js@2.1.1/src/instafeed.js"></script>
+  <script data-purpose="instagram-feed">
+    let feed = new Instafeed({
+      accessToken: 'YOUR_INSTAGRAM_ACCESS_TOKEN', // Optional: For more features use access token
+      target: 'instagram-feed',
+      limit: 12,
+      template: '<div class="gallery-item glass-card rounded-2xl overflow-hidden border border-brand-accent-mint/20 group"><img src="{{image}}" alt="Instagram post" class="w-full h-full object-cover"/><div class="gallery-overlay"><div class="text-center"><svg class="w-12 h-12 text-white mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg><p class="text-white font-mono text-xs">View on Instagram</p></div></div></a></div>',
+      after: function () {
+        // Animate items when loaded
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.gallery-item').forEach((item, index) => {
+          gsap.fromTo(item,
+            { opacity: 0, y: 30 },
+            {
+              opacity: 1, y: 0,
+              duration: 0.6,
+              delay: index * 0.05,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 80%',
+              }
+            }
+          );
+        });
+      },
+      error: function () {
+        document.getElementById('instagram-feed').innerHTML = '<div class="col-span-full text-center py-12"><p class="text-gray-400">Loading feed from Instagram...</p><p class="text-gray-500 text-sm mt-2">Visit our Instagram profile directly for the latest updates</p></div>';
+      }
+    });
+    // feed.run(); // Uncomment this when you have a valid access token
+  </script>
+
+  <!-- Scroll Animations -->
+  <script data-purpose="scroll-animations">
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll('section').forEach((section) => {
+      gsap.fromTo(section,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1, y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          }
+        }
+      );
+    });
+  </script>
+</body>
+</html>

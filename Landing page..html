@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yuva Raj M | Developer Portfolio</title>
+<meta content="Portfolio of Yuva Raj M - BCA Student, AI/ML Builder, and Developer" name="description"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- GSAP Animation Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-dark': '#080c14',
+            'brand-accent-blue': '#50b4ff',
+            'brand-accent-mint': '#50ffa0',
+            'brand-accent-amber': '#ffb450',
+            'brand-primary': '#b452ff',
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            heading: ['Syne', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          borderRadius: {
+            'custom': '1rem',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="global-styles">
+    body {
+      background-color: #080c14;
+      color: #ffffff;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Grid Lines Background */
+    .grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(80, 180, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(80, 180, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Custom Cursor */
+    #cursor-glow {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(180, 82, 255, 0.15) 0%, rgba(8, 12, 20, 0) 70%);
+      pointer-events: none;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    /* Dot Cursor */
+    #cursor {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.15s ease;
+    }
+
+    /* Ring Cursor */
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(79, 156, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Enhanced Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Gradient Border via Pseudo-element */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px; /* Border thickness */
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-5px);
+    }
+
+    /* Project card specific hover border glow */
+    .glass-card:hover::before {
+      background: linear-gradient(135deg, rgba(80, 180, 255, 0.5), rgba(180, 82, 255, 0.2));
+    }
+
+    /* Text Gradient */
+    .text-gradient-blue {
+      background: linear-gradient(to right, #ffffff, #50b4ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 3D Tilt Effect Simulation */
+    .tilt-card {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* GSAP Scroll Reveal Text */
+    .scroll-reveal {
+      margin: 20px 0;
+    }
+    .scroll-reveal-text {
+      line-height: 1.5;
+    }
+    .scroll-reveal-text .word {
+      display: inline-block;
+      will-change: opacity, filter;
+    }
+
+    /* Splash Screen Text Pressure */
+    @font-face {
+      font-family: 'Compressa VF';
+      src: url('https://res.cloudinary.com/dr6lvwubh/raw/upload/v1529908256/CompressaPRO-GX.woff2');
+      font-style: normal;
+    }
+
+    .text-pressure-title {
+      font-family: 'Compressa VF', sans-serif;
+      text-transform: uppercase;
+      margin: 0;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+      font-weight: 100;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .text-pressure-title span {
+      display: inline-block;
+      transition: opacity 0.1s ease;
+    }
+
+    /* Spline 3D Hero Layout */
+    #hero {
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Hide Spline watermark */
+    spline-viewer::part(logo) {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+
+    #hero > div[style*="z-index:1"] {
+      max-width: 55%;
+    }
+
+    /* On mobile, hide the Spline scene so it doesn't block text */
+    @media (max-width: 768px) {
+      #hero > div[style*="position: absolute"] {
+        display: none;
+      }
+      #hero > div[style*="z-index:1"] {
+        max-width: 100%;
+      }
+    }
+  </style>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script></head>
+<body class="grid-bg">
+<!-- BEGIN: Custom Cursor -->
+<div id="cursor-glow"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<!-- END: Custom Cursor -->
+<!-- BEGIN: MainHeader -->
+<header class="fixed top-0 left-0 w-full z-50 glass-card border-none bg-brand-dark/80 px-4 md:px-6 py-4">
+<nav class="max-w-7xl mx-auto flex justify-between items-center" data-purpose="navigation">
+<div class="text-xl md:text-2xl font-heading font-extrabold tracking-tighter text-brand-accent-blue">
+        YM<span class="text-brand-primary">_</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-mono text-sm">
+<a class="hover:text-brand-accent-blue transition-colors" href="#about">// 01. About</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="#projects">// 02. Projects</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="hobbies.html">// 03. Hobbies</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="#contact">// 04. Contact</a>
+</div>
+<!-- Mobile Menu Button -->
+<button id="mobile-menu-btn" class="md:hidden text-brand-accent-blue hover:text-brand-accent-mint transition-colors" aria-label="Toggle menu">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+</svg>
+</button>
+<a class="hidden md:block px-6 py-2 border border-brand-accent-blue text-brand-accent-blue rounded-custom font-mono text-sm hover:bg-brand-accent-blue/10 transition-all shadow-[0_0_15px_rgba(80,180,255,0.3)]" href="mailto:raju1466raju@gmail.com">
+        Hire Me
+</a>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-md border-b border-brand-accent-blue/20">
+<nav class="flex flex-col gap-4 p-6 font-mono text-sm">
+<a class="hover:text-brand-accent-blue transition-colors" href="#about">// 01. About</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="#projects">// 02. Projects</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="hobbies.html">// 03. Hobbies</a>
+<a class="hover:text-brand-accent-blue transition-colors" href="#contact">// 04. Contact</a>
+<a class="inline-block px-6 py-2 border border-brand-accent-blue text-brand-accent-blue rounded-custom font-mono text-sm hover:bg-brand-accent-blue/10 transition-all" href="mailto:raju1466raju@gmail.com">
+Hire Me
+</a>
+</nav>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main>
+<!-- BEGIN: HeroSection -->
+<section class="min-h-screen px-4 md:px-6 relative" id="hero">
+<div class="grid-bg"></div>
+<div id="tsparticles" class="absolute inset-0 pointer-events-none" style="z-index: 0;"></div>
+
+<!-- 🔷 SPLINE 3D SCENE - Hidden on mobile -->
+<div class="hidden lg:block spline-container" style="
+  position: absolute;
+  top: 0; right: 0;
+  width: 55%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.85;
+">
+  <spline-viewer
+    url="https://prod.spline.design/GTg5WMwXLj3i90VV/scene.splinecode"
+    loading="lazy"
+    style="width:100%; height:100%; pointer-events:none;"
+  ></spline-viewer>
+</div>
+
+<!-- Hero text sits above the 3D scene -->
+<div style="position:relative; z-index:1;">
+<!-- Decorative Background Elements -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none opacity-20">
+<div class="absolute top-1/4 left-1/4 w-48 md:w-96 h-48 md:h-96 bg-brand-accent-blue/20 blur-[80px] md:blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-48 md:w-96 h-48 md:h-96 bg-brand-primary/20 blur-[80px] md:blur-[120px] rounded-full"></div>
+</div>
+<div class="text-center md:text-left z-10 pt-20 md:pt-32 pb-16 w-full">
+<p class="font-mono text-brand-accent-blue mb-4 tracking-widest text-xs md:text-sm lg:text-base">
+          // BCA Student · AI/ML Builder · Bangalore
+        </p>
+<div class="w-full relative h-[50px] md:h-[100px] lg:h-[120px] mb-6">
+  <h1 id="pressure-title" class="text-pressure-title absolute w-full h-full text-gradient-blue text-4xl md:text-8xl lg:text-9xl leading-tight">
+  </h1>
+</div>
+<div class="h-10 md:h-12 mb-8 md:mb-12">
+<p class="font-mono text-base md:text-xl lg:text-2xl text-brand-accent-mint" id="typed-text"><span class="font-mono text-base md:text-xl lg:text-2xl text-brand-accent-blue" id="typed"></span></p>
+</div>
+<!-- Stats Grid (Category Cards) -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 lg:gap-8 max-w-4xl mb-8 md:mb-0">
+<div class="glass-card p-3 md:p-4 rounded-custom text-center text-sm md:text-base">
+<span class="block text-2xl md:text-3xl font-heading text-brand-accent-blue" data-purpose="projects-count">5+</span>
+<span class="font-mono text-xs uppercase text-gray-400">Projects</span>
+</div>
+<div class="glass-card p-3 md:p-4 rounded-custom text-center text-sm md:text-base">
+<span class="block text-2xl md:text-3xl font-heading text-brand-accent-mint">8.55</span>
+<span class="font-mono text-xs uppercase text-gray-400">CGPA</span>
+</div>
+<div class="glass-card p-3 md:p-4 rounded-custom text-center text-sm md:text-base">
+<span class="block text-2xl md:text-3xl font-heading text-brand-accent-amber">4</span>
+<span class="font-mono text-xs uppercase text-gray-400">Certificates</span>
+</div>
+<div class="glass-card p-3 md:p-4 rounded-custom text-center text-sm md:text-base">
+<span class="block text-2xl md:text-3xl font-heading text-brand-primary">99%</span>
+<span class="font-mono text-xs uppercase text-gray-400">CNN Accuracy</span>
+</div>
+</div>
+<!-- Resume Button -->
+<div class="mt-8 md:mt-12 flex flex-col sm:flex-row gap-3 md:gap-4 items-center">
+<a href="https://docs.google.com/document/d/1TqFR0YkJnpNn-h-0JwDt01U_mNSje0uE/export?format=pdf" target="_blank" class="w-full sm:w-auto px-6 md:px-8 py-2 md:py-3 bg-brand-accent-blue text-brand-dark font-heading font-bold text-sm md:text-base rounded-lg hover:scale-105 hover:shadow-[0_0_20px_rgba(80,180,255,0.6)] transition-all duration-300 text-center">
+Download Resume
+</a>
+<a href="#contact" class="w-full sm:w-auto px-6 md:px-8 py-2 md:py-3 border-2 border-brand-accent-mint text-brand-accent-mint font-heading font-bold text-sm md:text-base rounded-lg hover:bg-brand-accent-mint hover:text-brand-dark transition-all duration-300 text-center">
+Get in Touch
+</a>
+</div>
+Download Resume
+</a>
+<a href="#contact" class="px-8 py-3 border-2 border-brand-accent-mint text-brand-accent-mint font-heading font-bold rounded-lg hover:bg-brand-accent-mint hover:text-brand-dark transition-all duration-300">
+Get in Touch
+</a>
+</div>
+</div>
+</div>  <!-- closes z-index:1 wrapper -->
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: AboutSection -->
+<section class="py-24 px-6 max-w-4xl mx-auto reveal" id="about">
+<div class="flex flex-col gap-12 items-start text-center md:text-left">
+<div class="w-full" data-purpose="bio">
+<h2 class="font-heading text-4xl md:text-5xl mb-10 flex items-center justify-center md:justify-start gap-4">
+<span class="text-brand-accent-blue font-mono text-2xl md:text-3xl">01.</span> About Me
+          </h2>
+<div class="scroll-reveal" id="about-scroll-reveal" data-text="I am a passionate BCA student at Bengaluru City University with a deep focus on AI/ML and full-stack development. I bridge the gap between complex algorithms and practical, user-centric applications. My journey is driven by a curiosity to understand how data can be leveraged to solve real-world problems.">
+<p class="scroll-reveal-text text-gray-300 text-xl md:text-2xl lg:text-3xl leading-relaxed mb-8 max-w-[65ch] text-left">
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AboutSection -->
+<!-- BEGIN: ExperienceSection -->
+
+<style>
+  /* ── Timeline Base ── */
+  .exp-section { padding: 6rem 1.5rem; max-width: 80rem; margin: 0 auto; }
+
+  .exp-header { text-align: center; margin-bottom: 5rem; }
+  .exp-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: #50ffa0;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .exp-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .exp-title .num {
+    font-family: 'Fira Code', monospace;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #50b4ff;
+  }
+
+  /* ── Timeline Wrapper ── */
+  .tl-wrapper { position: relative; }
+
+  /* Center line (desktop) */
+  .tl-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #50b4ff, #50ffa0, #b452ff);
+    transform-origin: top center;
+    display: none;
+  }
+  @media (min-width: 768px) { .tl-line { display: block; } }
+
+  /* Mobile left line */
+  .tl-line-mobile {
+    position: absolute;
+    left: 1.25rem;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, #50b4ff, #50ffa0, #b452ff);
+  }
+  @media (min-width: 768px) { .tl-line-mobile { display: none; } }
+
+  /* ── Timeline Entry ── */
+  .tl-entry {
+    position: relative;
+    margin-bottom: 5rem;
+    display: flex;
+  }
+
+  /* Alternating sides on desktop */
+  .tl-entry.left  { justify-content: flex-end;   padding-right: 52%; }
+  .tl-entry.right { justify-content: flex-start;  padding-left:  52%; }
+
+  /* Mobile: full width with left indent */
+  @media (max-width: 767px) {
+    .tl-entry.left,
+    .tl-entry.right {
+      justify-content: flex-start;
+      padding: 0 0 0 3.5rem;
+    }
+  }
+
+  /* ── Dot on center line ── */
+  .tl-dot {
+    position: absolute;
+    top: 2rem;
+    width: 2.5rem; height: 2.5rem;
+    border-radius: 50%;
+    border: 2px solid;
+    background: #080c14;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    transition: box-shadow 0.4s ease;
+  }
+  .tl-dot-inner {
+    width: 0.75rem; height: 0.75rem;
+    border-radius: 50%;
+  }
+  .tl-entry.left  .tl-dot { right: calc(50% - 1.25rem); }
+  .tl-entry.right .tl-dot { left: calc(50% - 1.25rem); }
+  @media (min-width: 768px) { .tl-dot { display: flex; } }
+
+  /* Mobile dot */
+  .tl-dot-mobile {
+    position: absolute;
+    left: calc(1.25rem - 0.375rem);
+    top: 2.25rem;
+    width: 0.75rem; height: 0.75rem;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  @media (min-width: 768px) { .tl-dot-mobile { display: none; } }
+
+  /* ── Glass Card ── */
+  .tl-card {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .tl-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+  }
+
+  /* Animated shimmer on hover */
+  .tl-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(80,180,255,0.08) 0%, transparent 70%);
+    transition: opacity 0.4s ease;
+  }
+  .tl-card:hover::after { opacity: 1; }
+
+  /* ── Card internals ── */
+  .tl-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .tl-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .tl-company {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+  }
+  .tl-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    border: 1px solid;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .tl-period {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .tl-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .tl-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.875rem;
+    color: #d1d5db;
+    line-height: 1.6;
+  }
+  .tl-bullet {
+    width: 0.5rem; height: 0.5rem;
+    border-radius: 2px;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  /* ── Color themes per entry ── */
+  /* Blue */
+  .tl-entry[data-accent="blue"] .tl-card   { border: 1px solid rgba(80,180,255,0.2); }
+  .tl-entry[data-accent="blue"] .tl-dot    { border-color: #50b4ff; box-shadow: 0 0 20px rgba(80,180,255,0.5); }
+  .tl-entry[data-accent="blue"] .tl-dot-inner  { background: #50b4ff; }
+  .tl-entry[data-accent="blue"] .tl-dot-mobile { background: #50b4ff; box-shadow: 0 0 12px rgba(80,180,255,0.8); }
+  .tl-entry[data-accent="blue"] .tl-company    { color: #50b4ff; }
+  .tl-entry[data-accent="blue"] .tl-badge  { color: #50b4ff; border-color: rgba(80,180,255,0.3); background: rgba(80,180,255,0.08); }
+  .tl-entry[data-accent="blue"] .tl-period { color: #50b4ff; }
+  .tl-entry[data-accent="blue"] .tl-bullet { background: #50b4ff; }
+
+  /* Mint */
+  .tl-entry[data-accent="mint"] .tl-card   { border: 1px solid rgba(80,255,160,0.2); }
+  .tl-entry[data-accent="mint"] .tl-dot    { border-color: #50ffa0; box-shadow: 0 0 20px rgba(80,255,160,0.5); }
+  .tl-entry[data-accent="mint"] .tl-dot-inner  { background: #50ffa0; }
+  .tl-entry[data-accent="mint"] .tl-dot-mobile { background: #50ffa0; box-shadow: 0 0 12px rgba(80,255,160,0.8); }
+  .tl-entry[data-accent="mint"] .tl-company    { color: #50ffa0; }
+  .tl-entry[data-accent="mint"] .tl-badge  { color: #50ffa0; border-color: rgba(80,255,160,0.3); background: rgba(80,255,160,0.08); }
+  .tl-entry[data-accent="mint"] .tl-period { color: #50ffa0; }
+  .tl-entry[data-accent="mint"] .tl-bullet { background: #50ffa0; }
+
+  /* Purple */
+  .tl-entry[data-accent="purple"] .tl-card  { border: 1px solid rgba(180,82,255,0.2); }
+  .tl-entry[data-accent="purple"] .tl-dot   { border-color: #b452ff; box-shadow: 0 0 20px rgba(180,82,255,0.5); }
+  .tl-entry[data-accent="purple"] .tl-dot-inner  { background: #b452ff; }
+  .tl-entry[data-accent="purple"] .tl-dot-mobile { background: #b452ff; box-shadow: 0 0 12px rgba(180,82,255,0.8); }
+  .tl-entry[data-accent="purple"] .tl-company    { color: #b452ff; }
+  .tl-entry[data-accent="purple"] .tl-badge { color: #b452ff; border-color: rgba(180,82,255,0.3); background: rgba(180,82,255,0.08); }
+  .tl-entry[data-accent="purple"] .tl-period { color: #b452ff; }
+  .tl-entry[data-accent="purple"] .tl-bullet { background: #b452ff; }
+</style>
+
+<section class="exp-section" id="experience">
+  <!-- Header -->
+  <div class="exp-header">
+    <span class="exp-label">// CAREER PATH</span>
+    <h2 class="exp-title">
+      <span class="num">01.</span> Experience &amp; Journey
+    </h2>
+  </div>
+
+  <!-- Timeline -->
+  <div class="tl-wrapper" id="tl-wrapper">
+    <div class="tl-line" id="tl-line"></div>
+    <div class="tl-line-mobile"></div>
+
+    <!-- ── Entry 1: AI Intern ── -->
+    <div class="tl-entry left" data-accent="blue">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-dot-mobile"></div>
+      <div class="tl-card">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-role">Artificial Intelligence Intern</div>
+            <div class="tl-company">Codec Technologies</div>
+          </div>
+          <span class="tl-badge">AICTE Registered · Hybrid</span>
+        </div>
+        <span class="tl-period">Jan 2026 – Mar 2026</span>
+        <ul class="tl-list">
+          <li><span class="tl-bullet"></span>Built end-to-end ML pipelines for digit recognition &amp; stock price prediction</li>
+          <li><span class="tl-bullet"></span>Applied TensorFlow, Keras, and scikit-learn inside Jupyter Notebooks</li>
+          <li><span class="tl-bullet"></span>Weekly project reviews with assigned Project Heads at AICTE internship</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Entry 2: BCA Student ── -->
+    <div class="tl-entry right" data-accent="mint">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-dot-mobile"></div>
+      <div class="tl-card">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-role">BCA Student</div>
+            <div class="tl-company">Bengaluru City University</div>
+          </div>
+          <span class="tl-badge">CGPA: 8.55</span>
+        </div>
+        <span class="tl-period">2023 – 2026 · Ongoing</span>
+        <ul class="tl-list">
+          <li><span class="tl-bullet"></span>Specialising in Python, ML, and full-stack web development</li>
+          <li><span class="tl-bullet"></span>Active in project-based learning and applied AI research</li>
+          <li><span class="tl-bullet"></span>Built 9+ real-world projects across ML, Computer Vision, and web stacks</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── Entry 3: Self-Taught ── -->
+    <div class="tl-entry left" data-accent="purple">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-dot-mobile"></div>
+      <div class="tl-card">
+        <div class="tl-card-top">
+          <div>
+            <div class="tl-role">Self-Taught Developer</div>
+            <div class="tl-company">Independent / Open Source</div>
+          </div>
+          <span class="tl-badge">Foundation Phase</span>
+        </div>
+        <span class="tl-period">2022 – 2023</span>
+        <ul class="tl-list">
+          <li><span class="tl-bullet"></span>Learned HTML, CSS, JavaScript from scratch with zero formal training</li>
+          <li><span class="tl-bullet"></span>Built first apps: YouTube clone, pharma &amp; chess management systems</li>
+          <li><span class="tl-bullet"></span>Began exploring Python and machine learning fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- END: ExperienceSection -->
+<!-- BEGIN: ProjectsSection -->
+<section class="py-24 px-6 max-w-7xl mx-auto reveal" id="projects">
+<h2 class="font-heading text-4xl mb-4 flex items-center gap-4">
+<span class="text-brand-accent-blue font-mono text-2xl">02.</span> Featured Projects
+      </h2>
+<p class="text-gray-400 mb-12 max-w-2xl text-lg">Showcasing key projects built with ML, Computer Vision, and Full-Stack technologies</p>
+
+<!-- Featured Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12" data-purpose="featured-project-grid">
+  <!-- Project 1: Exam Wall -->
+  <div class="group project-card glass-card p-8 rounded-2xl border border-brand-accent-blue/20 hover:border-brand-accent-blue/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(80,180,255,0.2)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="inline-block px-3 py-1 bg-brand-accent-blue/10 text-brand-accent-blue text-xs font-mono rounded-full">ML · Detection</span>
+      <svg class="w-6 h-6 text-brand-accent-blue opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+      </svg>
+    </div>
+    <h3 class="font-heading text-2xl text-white mb-3">Exam Wall</h3>
+    <p class="text-gray-300 text-sm leading-relaxed mb-4">Real-time malpractice detection system using computer vision and pose estimation to monitor exam integrity.</p>
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">Python</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">OpenCV</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">MediaPipe</span>
+    </div>
+    <a href="projects.html#exam-wall" class="inline-block text-brand-accent-blue hover:text-brand-accent-mint transition-colors font-mono text-sm group-hover:translate-x-1 transition-transform">
+      View Details →
+    </a>
+  </div>
+
+  <!-- Project 2: Handwritten Digit Recognition -->
+  <div class="group project-card glass-card p-8 rounded-2xl border border-brand-accent-mint/20 hover:border-brand-accent-mint/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(80,255,160,0.2)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="inline-block px-3 py-1 bg-brand-accent-mint/10 text-brand-accent-mint text-xs font-mono rounded-full">CNN · Neural Net</span>
+      <svg class="w-6 h-6 text-brand-accent-mint opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+      </svg>
+    </div>
+    <h3 class="font-heading text-2xl text-white mb-3">Handwritten Digit</h3>
+    <p class="text-gray-300 text-sm leading-relaxed mb-4">Deep learning CNN model achieving 99.2% accuracy on handwritten digit recognition using TensorFlow and Keras.</p>
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">TensorFlow</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Keras</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">MNIST</span>
+    </div>
+    <a href="projects.html#handwritten" class="inline-block text-brand-accent-mint hover:text-brand-accent-blue transition-colors font-mono text-sm group-hover:translate-x-1 transition-transform">
+      View Details →
+    </a>
+  </div>
+
+  <!-- Project 3: Chess Management System -->
+  <div class="group project-card glass-card p-8 rounded-2xl border border-brand-primary/20 hover:border-brand-primary/60 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(180,82,255,0.2)]">
+    <div class="flex items-center justify-between mb-4">
+      <span class="inline-block px-3 py-1 bg-brand-primary/10 text-brand-primary text-xs font-mono rounded-full">Full Stack</span>
+      <svg class="w-6 h-6 text-brand-primary opacity-60 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+      </svg>
+    </div>
+    <h3 class="font-heading text-2xl text-white mb-3">Chess Management</h3>
+    <p class="text-gray-300 text-sm leading-relaxed mb-4">Full-stack chess tournament management system with player tracking, ratings, and game analytics dashboard.</p>
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">JavaScript</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">Node.js</span>
+      <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">MongoDB</span>
+    </div>
+    <a href="projects.html#chess" class="inline-block text-brand-primary hover:text-brand-accent-blue transition-colors font-mono text-sm group-hover:translate-x-1 transition-transform">
+      View Details →
+    </a>
+  </div>
+</div>
+
+<!-- View All Projects CTA -->
+<div class="text-center pt-8 border-t border-gray-700">
+  <a href="projects.html" class="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-brand-accent-blue to-brand-accent-mint text-brand-dark font-heading font-bold rounded-xl hover:scale-105 hover:shadow-[0_20px_50px_rgba(80,180,255,0.3)] transition-all duration-300">
+    <span>Explore All Projects</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+    </svg>
+  </a>
+</div>
+</section>
+<!-- END: ProjectsSection -->
+<!-- BEGIN: ContactSection -->
+<section class="py-24 px-6 text-center reveal" id="contact">
+<h2 class="font-heading text-5xl md:text-7xl mb-8">Let's Build Something.</h2>
+<p class="text-gray-400 mb-12 max-w-xl mx-auto">Currently looking for internship opportunities in AI/ML and Software Engineering.</p>
+<div class="flex justify-center gap-8 items-center" data-purpose="social-links">
+<a class="w-14 h-14 glass-card rounded-full flex items-center justify-center hover:text-brand-accent-blue hover:scale-110 transition-all" href="https://github.com/rajuyuvaraj" target="_blank" aria-label="GitHub Profile">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.412-4.041-1.412-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+</a>
+<a class="w-14 h-14 glass-card rounded-full flex items-center justify-center hover:text-brand-accent-blue hover:scale-110 transition-all" href="https://linkedin.com/in/yuvarajm" target="_blank" aria-label="LinkedIn Profile">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="w-14 h-14 glass-card rounded-full flex items-center justify-center hover:text-brand-accent-blue hover:scale-110 transition-all" href="mailto:raju1466raju@gmail.com">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</section>
+<!-- END: ContactSection -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="py-12 px-6 border-t border-white/5 bg-brand-dark/50">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-xl font-heading font-extrabold text-brand-accent-blue">
+        YM<span class="text-brand-primary">_</span>
+</div>
+<p class="font-mono text-xs text-gray-500">
+        © 2024 Yuva Raj M. Built with precision and pixels.
+      </p>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: Scripts -->
+<script data-purpose="mobile-menu-toggle">
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close menu when a link is clicked
+    const menuLinks = mobileMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  }
+</script>
+<script data-purpose="cursor-effect">
+    const cursorGlow = document.getElementById('cursor-glow');
+    const cur  = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let rx=0, ry=0, cx=0, cy=0;
+
+    document.addEventListener('mousemove', (e) => {
+      cx = e.clientX;
+      cy = e.clientY;
+      cursorGlow.style.left = cx + 'px';
+      cursorGlow.style.top  = cy + 'px';
+    });
+
+    function moveCursor() {
+      cur.style.left = cx + 'px';
+      cur.style.top  = cy + 'px';
+      rx += (cx - rx) * 0.12;
+      ry += (cy - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(moveCursor);
+    }
+    moveCursor();
+
+    // Hover effects on links / buttons
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cur.style.transform  = 'translate(-50%,-50%) scale(2.5)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+        ring.style.borderColor = 'rgba(79,156,255,0.8)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cur.style.transform  = 'translate(-50%,-50%) scale(1)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.borderColor = 'rgba(79,156,255,0.5)';
+      });
+    });
+
+    // Glow pulse on interactive elements
+    document.querySelectorAll('a, button, .glass-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorGlow.style.width  = '600px';
+        cursorGlow.style.height = '600px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorGlow.style.width  = '400px';
+        cursorGlow.style.height = '400px';
+      });
+    });
+  </script><script data-purpose="typed-js-init">
+    var typed = new Typed('#typed', {
+      strings: ['AI Builder', 'Python Developer', 'Prompt Engineer'],
+      typeSpeed: 60,
+      backSpeed: 40,
+      backDelay: 2000,
+      loop: true,
+      cursorChar: '_',
+      autoInsertCss: true
+    });
+  </script>
+
+  <script data-purpose="text-pressure-effect">
+    const dist = (a, b) => {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    };
+
+    const getAttr = (distance, maxDist, minVal, maxVal) => {
+      const val = maxVal - Math.abs((maxVal * distance) / maxDist);
+      return Math.max(minVal, val + minVal);
+    };
+
+    const container = document.getElementById('pressure-title');
+    if (container) {
+      const text = 'YUVA RAJ M';
+      const chars = text.split('');
+      
+      const spans = chars.map(char => {
+        const span = document.createElement('span');
+        span.textContent = char;
+        // Keep spaces formatted nicely in flex space-between
+        if (char === ' ') {
+            span.innerHTML = '&nbsp;';
+        }
+        container.appendChild(span);
+        return span;
+      });
+
+      let mouse = { x: 0, y: 0 };
+      let cursor = { x: 0, y: 0 };
+
+      window.addEventListener('mousemove', e => {
+        cursor.x = e.clientX;
+        cursor.y = e.clientY;
+      });
+      window.addEventListener('touchmove', e => {
+        cursor.x = e.touches[0].clientX;
+        cursor.y = e.touches[0].clientY;
+      }, { passive: true });
+
+      // Init positions
+      const rect = container.getBoundingClientRect();
+      mouse.x = rect.left + rect.width / 2;
+      mouse.y = rect.top + rect.height / 2;
+      cursor.x = mouse.x;
+      cursor.y = mouse.y;
+
+      const animate = () => {
+        mouse.x += (cursor.x - mouse.x) / 15;
+        mouse.y += (cursor.y - mouse.y) / 15;
+
+        const maxDist = rect.width / 2;
+
+        spans.forEach(span => {
+          const spanRect = span.getBoundingClientRect();
+          const charCenter = {
+            x: spanRect.left + spanRect.width / 2,
+            y: spanRect.top + spanRect.height / 2
+          };
+
+          const d = dist(mouse, charCenter);
+
+          // Calculate varying properties based on distance
+          const wdth = Math.floor(getAttr(d, maxDist, 5, 200));
+          const wght = Math.floor(getAttr(d, maxDist, 100, 900));
+          const italVal = getAttr(d, maxDist, 0, 1).toFixed(2);
+
+          span.style.fontVariationSettings = `'wght' ${wght}, 'wdth' ${wdth}, 'ital' ${italVal}`;
+        });
+
+        requestAnimationFrame(animate);
+      };
+      
+      animate();
+
+      // Recalculate rect on resize
+      let timeoutId;
+      window.addEventListener('resize', () => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          const newRect = container.getBoundingClientRect();
+          Object.assign(rect, newRect);
+        }, 100);
+      });
+    }
+  </script>
+
+  <script data-purpose="scroll-reveal-effect">
+    gsap.registerPlugin(ScrollTrigger);
+    
+    const revealContainer = document.getElementById('about-scroll-reveal');
+    if (revealContainer) {
+      const textElement = revealContainer.querySelector('.scroll-reveal-text');
+      const text = revealContainer.getAttribute('data-text');
+      
+      // Split text into words maintaining spaces
+      const splitText = text.split(/(\s+)/).map(word => {
+        if (word.match(/^\s+$/)) return word;
+        return `<span class="word">${word}</span>`;
+      }).join('');
+      
+      textElement.innerHTML = splitText;
+
+      const baseRotation = 3;
+      const baseOpacity = 0.1;
+      const blurStrength = 4;
+      const rotationEnd = 'bottom bottom';
+      const wordAnimationEnd = 'bottom bottom';
+
+      // 1. Container rotation
+      gsap.fromTo(
+        revealContainer,
+        { transformOrigin: '0% 50%', rotate: baseRotation },
+        {
+          ease: 'none',
+          rotate: 0,
+          scrollTrigger: {
+            trigger: revealContainer,
+            start: 'top bottom',
+            end: rotationEnd,
+            scrub: true
+          }
+        }
+      );
+
+      const wordElements = revealContainer.querySelectorAll('.word');
+
+      // 2. Word opacity
+      gsap.fromTo(
+        wordElements,
+        { opacity: baseOpacity },
+        {
+          ease: 'none',
+          opacity: 1,
+          stagger: 0.05,
+          scrollTrigger: {
+            trigger: revealContainer,
+            start: 'top bottom-=20%',
+            end: wordAnimationEnd,
+            scrub: true
+          }
+        }
+      );
+
+      // 3. Word blur
+      gsap.fromTo(
+        wordElements,
+        { filter: `blur(${blurStrength}px)` },
+        {
+          ease: 'none',
+          filter: 'blur(0px)',
+          stagger: 0.05,
+          scrollTrigger: {
+            trigger: revealContainer,
+            start: 'top bottom-=20%',
+            end: wordAnimationEnd,
+            scrub: true
+          }
+        }
+      );
+    }
+    
+    // Original native reveal on scroll logic (if still used)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // tsParticles Hero Background
+    if (typeof tsParticles !== 'undefined') {
+      tsParticles.load("tsparticles", {
+        fullScreen: { enable: false },
+        fpsLimit: 60,
+        particles: {
+          number: { value: 60, density: { enable: true, value_area: 800 } },
+          color: { value: ["#50b4ff", "#b452ff", "#50ffa0"] },
+          links: {
+            enable: true,
+            color: "#50b4ff",
+            distance: 150,
+            opacity: 0.15,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 1,
+            direction: "none",
+            random: true,
+            straight: false,
+            outModes: { default: "out" }
+          },
+          size: { value: { min: 1, max: 2 } },
+          opacity: { value: 0.5, random: true }
+        }
+      });
+    }
+  </script>
+<script data-purpose="github-projects-sync">
+    (function syncGithubProjects() {
+      const USERNAME = 'rajuyuvaraj';
+      const palette = [
+        {
+          badgeBg: 'bg-brand-accent-blue/10',
+          badgeText: 'text-brand-accent-blue',
+          titleHover: 'group-hover:text-brand-accent-blue',
+          tagText: 'text-brand-accent-blue',
+          tagBorder: 'border-brand-accent-blue/20'
+        },
+        {
+          badgeBg: 'bg-brand-accent-mint/10',
+          badgeText: 'text-brand-accent-mint',
+          titleHover: 'group-hover:text-brand-accent-mint',
+          tagText: 'text-brand-accent-mint',
+          tagBorder: 'border-brand-accent-mint/20'
+        },
+        {
+          badgeBg: 'bg-brand-accent-amber/10',
+          badgeText: 'text-brand-accent-amber',
+          titleHover: 'group-hover:text-brand-accent-amber',
+          tagText: 'text-brand-accent-amber',
+          tagBorder: 'border-brand-accent-amber/20'
+        },
+        {
+          badgeBg: 'bg-brand-primary/10',
+          badgeText: 'text-brand-primary',
+          titleHover: 'group-hover:text-brand-primary',
+          tagText: 'text-brand-primary',
+          tagBorder: 'border-brand-primary/20'
+        }
+      ];
+
+      const formatRepoName = (name) =>
+        name
+          .replace(/[-_]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+      const fallbackDescription = (name) => `GitHub project: ${formatRepoName(name)}.`;
+
+      const githubIcon = `
+        <svg class="w-6 h-6 text-gray-500 transition-colors" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.412-4.041-1.412-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+        </svg>
+      `;
+
+      const folderIcon = `
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7a2 2 0 012-2h5l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      `;
+
+      const toCardHtml = (repo, index) => {
+        const style = palette[index % palette.length];
+        const title = formatRepoName(repo.name);
+        const description = (repo.description || fallbackDescription(repo.name)).trim();
+        const language = repo.language || 'Code';
+        return `
+          <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="glass-card p-8 rounded-[2rem] flex flex-col group tilt-card cursor-pointer">
+            <div class="flex justify-between items-start mb-6">
+              <div class="w-12 h-12 rounded-full ${style.badgeBg} flex items-center justify-center ${style.badgeText} group-hover:scale-110 transition-transform">
+                ${folderIcon}
+              </div>
+              <div class="group-hover:${style.badgeText.replace('text-', 'text-')} transition-colors">${githubIcon}</div>
+            </div>
+            <h3 class="text-xl font-heading font-bold mb-3 ${style.titleHover} transition-colors">${title}</h3>
+            <p class="text-gray-400 text-sm mb-6 flex-grow">${description}</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="px-3 py-1 bg-brand-dark/50 rounded-full text-xs font-mono ${style.tagText} border ${style.tagBorder}">${language}</span>
+            </div>
+          </a>
+        `;
+      };
+
+      const renderErrorState = (grid) => {
+        grid.innerHTML = `
+          <div class="glass-card p-8 rounded-[2rem] md:col-span-2 lg:col-span-3">
+            <p class="font-mono text-sm text-gray-300">Could not load GitHub projects right now.</p>
+            <a href="https://github.com/${USERNAME}?tab=repositories" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block text-brand-accent-blue font-mono text-sm hover:underline">View repositories on GitHub</a>
+          </div>
+        `;
+      };
+
+      const grid = document.querySelector('[data-purpose="project-grid"]');
+      const countNode = document.querySelector('[data-purpose="projects-count"]');
+      if (!grid) return;
+
+      fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`)
+        .then((res) => {
+          if (!res.ok) throw new Error('GitHub API request failed');
+          return res.json();
+        })
+        .then((repos) => {
+          const filtered = repos
+            .filter((repo) => !repo.fork && !repo.archived && repo.name.toLowerCase() !== USERNAME.toLowerCase());
+
+          if (!filtered.length) {
+            renderErrorState(grid);
+            return;
+          }
+
+          grid.innerHTML = filtered.map((repo, index) => toCardHtml(repo, index)).join('');
+          if (countNode) {
+            countNode.textContent = `${filtered.length}+`;
+          }
+
+          if (typeof window.initTiltCards === 'function') {
+            window.initTiltCards();
+          }
+        })
+        .catch(() => {
+          renderErrorState(grid);
+        });
+    })();
+  </script>
+<script data-purpose="tilt-effect">
+    // Reusable tilt binding so dynamically rendered cards also get the effect.
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        if (card.dataset.tiltBound === '1') return;
+        card.dataset.tiltBound = '1';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+    }
+
+    window.initTiltCards = initTiltCards;
+    initTiltCards();
+  </script>
+<script data-purpose="timeline-animations">
+  // Register ScrollTrigger
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── 1. Timeline line draws itself on scroll ──────────────────────
+  gsap.fromTo('#tl-line',
+    { scaleY: 0, transformOrigin: 'top center' },
+    {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#tl-wrapper',
+        start: 'top 70%',
+        end: 'bottom 80%',
+        scrub: 1.5,
+      }
+    }
+  );
+
+  // ── 2. Cards slide in from left or right ─────────────────────────
+  document.querySelectorAll('.tl-entry').forEach((entry) => {
+    const card = entry.querySelector('.tl-card');
+    const isLeft = entry.classList.contains('left');
+
+    gsap.fromTo(card,
+      { opacity: 0, x: isLeft ? -70 : 70, y: 20 },
+      {
+        opacity: 1, x: 0, y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: entry,
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
+        }
+      }
+    );
+
+    // ── 3. Dot pulses brighter when card enters view ─────────────
+    const dot = entry.querySelector('.tl-dot');
+    if (dot) {
+      ScrollTrigger.create({
+        trigger: entry,
+        start: 'top 78%',
+        onEnter: () => {
+          const accent = entry.dataset.accent;
+          const colors = { blue: '#50b4ff', mint: '#50ffa0', purple: '#b452ff' };
+          const c = colors[accent] || '#50b4ff';
+          dot.style.boxShadow = `0 0 0 6px ${c}22, 0 0 25px ${c}88`;
+          setTimeout(() => {
+            dot.style.boxShadow = `0 0 20px ${c}55`;
+          }, 600);
+        }
+      });
+    }
+  });
+</script>
+<!-- END: Scripts -->
+</body>
+</html>

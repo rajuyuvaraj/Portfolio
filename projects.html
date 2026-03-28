@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>All Projects | Yuva Raj M</title>
+  <meta content="Complete portfolio of projects - ML, Computer Vision, and Full-Stack Development" name="description"/>
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- GSAP Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-dark': '#080c14',
+            'brand-accent-blue': '#50b4ff',
+            'brand-accent-mint': '#50ffa0',
+            'brand-accent-amber': '#ffb450',
+            'brand-primary': '#b452ff',
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'sans-serif'],
+            heading: ['Syne', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          borderRadius: {
+            'custom': '1rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style data-purpose="global-styles">
+    body {
+      background-color: #080c14;
+      color: #ffffff;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* Grid Lines Background */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(80, 180, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(80, 180, 255, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    /* Custom Cursor */
+    #cursor-glow {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(180, 82, 255, 0.15) 0%, rgba(8, 12, 20, 0) 70%);
+      pointer-events: none;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: width 0.3s, height 0.3s;
+    }
+
+    /* Dot Cursor */
+    #cursor {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.15s ease;
+    }
+
+    /* Ring Cursor */
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(79, 156, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      position: fixed;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Enhanced Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg,
+        rgba(80, 180, 255, 0.2),
+        rgba(255, 255, 255, 0.05),
+        rgba(80, 255, 160, 0.1)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-8px);
+    }
+
+    /* Smooth scrolling for sections */
+    section {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cursor Elements -->
+  <div id="cursor-glow"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-50 border-b border-brand-accent-blue/10 bg-brand-dark/80 backdrop-blur-md px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="Landing page..html" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <div class="size-8 bg-brand-accent-blue rounded-lg flex items-center justify-center text-brand-dark font-bold text-sm">Y</div>
+        <span class="font-heading text-lg md:text-xl tracking-tighter">YM_</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-mono text-xs md:text-sm uppercase tracking-wider">
+        <a href="Landing page..html#projects" class="hover:text-brand-accent-blue transition-colors">Projects</a>
+        <a href="Landing page..html#experience" class="hover:text-brand-accent-blue transition-colors">Experience</a>
+        <a href="hobbies.html" class="hover:text-brand-accent-blue transition-colors">Hobbies</a>
+        <a href="Landing page..html#contact" class="hover:text-brand-accent-blue transition-colors">Contact</a>
+      </nav>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn-project" class="md:hidden text-brand-accent-blue hover:text-brand-accent-mint transition-colors" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <a href="Landing page..html" class="hidden md:block px-4 lg:px-6 py-2 border border-brand-accent-blue text-brand-accent-blue font-mono text-xs md:text-sm rounded-lg hover:bg-brand-accent-blue hover:text-brand-dark transition-all duration-300">
+        Back
+      </a>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu-project" class="hidden md:hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-md border-b border-brand-accent-blue/20">
+    <nav class="flex flex-col gap-4 p-6 font-mono text-sm">
+      <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#projects">Projects</a>
+      <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#experience">Experience</a>
+      <a class="hover:text-brand-accent-blue transition-colors" href="hobbies.html">Hobbies</a>
+      <a class="hover:text-brand-accent-blue transition-colors" href="Landing page..html#contact">Contact</a>
+      <a class="inline-block px-6 py-2 border border-brand-accent-blue text-brand-accent-blue rounded-lg font-mono text-sm hover:bg-brand-accent-blue hover:text-brand-dark transition-all" href="Landing page..html">
+        Back to Portfolio
+      </a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="py-12 md:py-16 px-4 md:px-6 text-center border-b border-brand-accent-blue/10">
+    <div class="max-w-4xl mx-auto">
+      <span class="font-mono text-brand-accent-mint tracking-widest text-xs md:text-sm uppercase">// All Projects</span>
+      <h1 class="font-heading text-3xl sm:text-4xl md:text-7xl mt-3 md:mt-4 mb-4 md:mb-6">Complete Project Portfolio</h1>
+      <p class="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto">Explore the full collection of my projects spanning Machine Learning, Computer Vision, and Full-Stack Web Development</p>
+    </div>
+  </section>
+
+  <!-- Grid Background -->
+  <div class="grid-bg fixed inset-0 pointer-events-none -z-10"></div>
+
+  <!-- Projects Section -->
+  <section class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <!-- Project 1: Exam Wall -->
+      <div id="exam-wall" class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20 md:mb-32 py-12 md:py-16 border-b border-brand-accent-blue/10">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-brand-accent-blue/10 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-brand-accent-blue"></span>
+            <span class="text-brand-accent-blue font-mono text-xs uppercase">Featured Project</span>
+          </div>
+          <h2 class="font-heading text-3xl md:text-4xl mb-4 md:mb-6 text-white">Exam Wall</h2>
+          <p class="text-gray-300 text-base md:text-lg leading-relaxed mb-4 md:mb-6">
+            An intelligent malpractice detection system that uses real-time computer vision and pose estimation to monitor exam integrity. The system can detect suspicious behavior patterns including unusual head movements, hand positioning, and environmental anomalies.
+          </p>
+
+          <div class="space-y-4 mb-6 md:mb-8">
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-accent-blue mb-2">Key Features</h3>
+              <ul class="space-y-2 text-gray-400 text-sm">
+                <li class="flex gap-2"><span class="text-brand-accent-blue">→</span>Real-time video analysis with pose detection</li>
+                <li class="flex gap-2"><span class="text-brand-accent-blue">→</span>Multi-angle face and body tracking</li>
+                <li class="flex gap-2"><span class="text-brand-accent-blue">→</span>Alert system for suspicious behavior</li>
+                <li class="flex gap-2"><span class="text-brand-accent-blue">→</span>Dashboard for exam monitoring</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-accent-blue mb-3 mt-6">Tech Stack</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-brand-accent-blue/10 text-brand-accent-blue font-mono text-xs rounded-full border border-brand-accent-blue/20">Python</span>
+                <span class="px-3 py-1 bg-brand-accent-blue/10 text-brand-accent-blue font-mono text-xs rounded-full border border-brand-accent-blue/20">OpenCV</span>
+                <span class="px-3 py-1 bg-brand-accent-blue/10 text-brand-accent-blue font-mono text-xs rounded-full border border-brand-accent-blue/20">MediaPipe</span>
+                <span class="px-3 py-1 bg-brand-accent-blue/10 text-brand-accent-blue font-mono text-xs rounded-full border border-brand-accent-blue/20">TensorFlow</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-accent-blue/20 border border-brand-accent-blue text-brand-accent-blue font-mono text-xs md:text-sm rounded-lg hover:bg-brand-accent-blue/30 transition-all">
+            View on GitHub
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="glass-card p-6 md:p-8 rounded-2xl border border-brand-accent-blue/30">
+          <div class="bg-brand-dark/50 rounded-lg p-6 aspect-video flex items-center justify-center">
+            <div class="text-center">
+              <svg class="w-12 md:w-16 h-12 md:h-16 text-brand-accent-blue mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              <p class="text-gray-400 font-mono text-xs md:text-sm">Demo Video Coming Soon</p>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2 text-xs md:text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Status:</span>
+              <span class="text-brand-accent-blue">In Production</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Timeline:</span>
+              <span class="text-brand-accent-blue">Jan - Mar 2026</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Team Size:</span>
+              <span class="text-brand-accent-blue">Solo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Handwritten Digit Recognition -->
+      <div id="handwritten" class="grid md:grid-cols-2 gap-12 items-center mb-32 py-16 border-b border-brand-accent-mint/10">
+        <div class="md:order-2">
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-brand-accent-mint/10 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-brand-accent-mint"></span>
+            <span class="text-brand-accent-mint font-mono text-xs uppercase">Machine Learning</span>
+          </div>
+          <h2 class="font-heading text-4xl mb-6 text-white">Handwritten Digit Recognition</h2>
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            A deep learning CNN model built with TensorFlow and Keras that achieves 99.2% accuracy on the MNIST dataset. The model can recognize handwritten digits with exceptional precision and includes an interactive web interface for testing.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-accent-mint mb-2">Achievements</h3>
+              <ul class="space-y-2 text-gray-400">
+                <li class="flex gap-2"><span class="text-brand-accent-mint">→</span>99.2% Accuracy on test set</li>
+                <li class="flex gap-2"><span class="text-brand-accent-mint">→</span>Optimized with dropout and regularization</li>
+                <li class="flex gap-2"><span class="text-brand-accent-mint">→</span>Interactive web prediction interface</li>
+                <li class="flex gap-2"><span class="text-brand-accent-mint">→</span>Model trained on 60,000 samples</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-accent-mint mb-3 mt-6">Tech Stack</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-brand-accent-mint/10 text-brand-accent-mint font-mono text-xs rounded-full border border-brand-accent-mint/20">TensorFlow</span>
+                <span class="px-3 py-1 bg-brand-accent-mint/10 text-brand-accent-mint font-mono text-xs rounded-full border border-brand-accent-mint/20">Keras</span>
+                <span class="px-3 py-1 bg-brand-accent-mint/10 text-brand-accent-mint font-mono text-xs rounded-full border border-brand-accent-mint/20">NumPy</span>
+                <span class="px-3 py-1 bg-brand-accent-mint/10 text-brand-accent-mint font-mono text-xs rounded-full border border-brand-accent-mint/20">Jupyter</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-accent-mint/20 border border-brand-accent-mint text-brand-accent-mint font-mono text-sm rounded-lg hover:bg-brand-accent-mint/30 transition-all">
+            View on GitHub
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="glass-card p-8 rounded-2xl border border-brand-accent-mint/30 md:order-1">
+          <div class="bg-brand-dark/50 rounded-lg p-6">
+            <h3 class="font-heading text-lg text-brand-accent-mint mb-4">Model Performance</h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-gray-400">Accuracy</span>
+                  <span class="text-brand-accent-mint font-mono">99.2%</span>
+                </div>
+                <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-brand-accent-mint to-brand-accent-blue" style="width: 99.2%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-gray-400">Precision</span>
+                  <span class="text-brand-accent-mint font-mono">98.9%</span>
+                </div>
+                <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-brand-accent-mint to-brand-accent-blue" style="width: 98.9%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-gray-400">Recall</span>
+                  <span class="text-brand-accent-mint font-mono">99.1%</span>
+                </div>
+                <div class="w-full h-2 bg-brand-dark rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-brand-accent-mint to-brand-accent-blue" style="width: 99.1%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Status:</span>
+              <span class="text-brand-accent-mint">Completed</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Dataset:</span>
+              <span class="text-brand-accent-mint">MNIST (70,000 samples)</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Training Time:</span>
+              <span class="text-brand-accent-mint">~5 minutes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Chess Management System -->
+      <div id="chess" class="grid md:grid-cols-2 gap-12 items-center py-16">
+        <div>
+          <div class="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-brand-primary/10 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-brand-primary"></span>
+            <span class="text-brand-primary font-mono text-xs uppercase">Full Stack</span>
+          </div>
+          <h2 class="font-heading text-4xl mb-6 text-white">Chess Tournament Management</h2>
+          <p class="text-gray-300 text-lg leading-relaxed mb-6">
+            A comprehensive full-stack web application for managing chess tournaments, tracking player ratings, and analyzing game statistics. Features real-time updates, player profiles, tournament brackets, and an ELO rating system.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-primary mb-2">Features</h3>
+              <ul class="space-y-2 text-gray-400">
+                <li class="flex gap-2"><span class="text-brand-primary">→</span>Player registration and profile management</li>
+                <li class="flex gap-2"><span class="text-brand-primary">→</span>Tournament creation and bracket generation</li>
+                <li class="flex gap-2"><span class="text-brand-primary">→</span>ELO rating calculation system</li>
+                <li class="flex gap-2"><span class="text-brand-primary">→</span>Game history and analytics dashboard</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-heading text-sm uppercase text-brand-primary mb-3 mt-6">Tech Stack</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary font-mono text-xs rounded-full border border-brand-primary/20">JavaScript</span>
+                <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary font-mono text-xs rounded-full border border-brand-primary/20">Node.js</span>
+                <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary font-mono text-xs rounded-full border border-brand-primary/20">Express</span>
+                <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary font-mono text-xs rounded-full border border-brand-primary/20">MongoDB</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-primary/20 border border-brand-primary text-brand-primary font-mono text-sm rounded-lg hover:bg-brand-primary/30 transition-all">
+            View on GitHub
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="glass-card p-8 rounded-2xl border border-brand-primary/30">
+          <div class="bg-brand-dark/50 rounded-lg p-6 space-y-4">
+            <h3 class="font-heading text-lg text-brand-primary">System Architecture</h3>
+            <div class="space-y-2 text-sm text-gray-400 font-mono">
+              <div class="flex items-start gap-2">
+                <span class="text-brand-primary mt-1">→</span>
+                <div>
+                  <p class="text-white">Frontend: React with real-time updates</p>
+                  <p class="text-xs">Interactive UI for tournaments & player data</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-brand-primary mt-1">→</span>
+                <div>
+                  <p class="text-white">Backend: Node.js + Express REST API</p>
+                  <p class="text-xs">Handles all business logic and data management</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-brand-primary mt-1">→</span>
+                <div>
+                  <p class="text-white">Database: MongoDB with indexing</p>
+                  <p class="text-xs">Scalable NoSQL for player & tournament data</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-brand-primary mt-1">→</span>
+                <div>
+                  <p class="text-white">Authentication: JWT tokens</p>
+                  <p class="text-xs">Secure user sessions and authorization</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 space-y-2 text-sm">
+            <div class="flex justify-between text-gray-400">
+              <span>Status:</span>
+              <span class="text-brand-primary">Completed</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Timeline:</span>
+              <span class="text-brand-primary">3 months</span>
+            </div>
+            <div class="flex justify-between text-gray-400">
+              <span>Users:</span>
+              <span class="text-brand-primary">50+ active players</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-24 px-6 border-t border-brand-accent-blue/10 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-4xl md:text-5xl mb-6">More Projects</h2>
+      <p class="text-gray-400 text-lg mb-12">Explore additional projects spanning ML, web development, and creative applications</p>
+    </div>
+
+    <!-- More Projects Grid -->
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-12">
+        <!-- Project 1: Stock Price Predictor -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-mint/20 hover:border-brand-accent-mint/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">Stock Price Predictor</h3>
+              <p class="text-gray-400 text-xs font-mono">ML · Prediction</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Predict future stock prices using historical market data with Linear Regression machine learning algorithms.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Python</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Pandas</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Scikit-learn</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/Stock-Price-Predictor-using-Machine-Learning" target="_blank" class="inline-block text-brand-accent-mint hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 2: YouTube Clone -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-amber/20 hover:border-brand-accent-amber/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">YouTube Clone</h3>
+              <p class="text-gray-400 text-xs font-mono">Web · Frontend</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Full-featured YouTube clone with video browsing, search, and streaming capabilities using modern web technologies.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">JavaScript</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">HTML/CSS</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">API Integration</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/youtube-clone" target="_blank" class="inline-block text-brand-accent-amber hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 3: NeuralBI Dashboard -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-primary/20 hover:border-brand-primary/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">NeuralBI Dashboard</h3>
+              <p class="text-gray-400 text-xs font-mono">Analytics · Dashboard</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Business Intelligence dashboard with real-time data visualization and analytical insights powered by neural networks.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">JavaScript</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">React</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">Data Viz</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/NeuralBI-dashboard" target="_blank" class="inline-block text-brand-primary hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 4: Pharma Management -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-blue/20 hover:border-brand-accent-blue/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">Pharma Management</h3>
+              <p class="text-gray-400 text-xs font-mono">Web · Management System</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Comprehensive pharmacy management system for inventory tracking, billing, and customer management with responsive UI.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">HTML</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">CSS</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">JavaScript</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/Pharma" target="_blank" class="inline-block text-brand-accent-blue hover:text-brand-accent-mint transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 5: Badminton Management -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-mint/20 hover:border-brand-accent-mint/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">Badminton Management</h3>
+              <p class="text-gray-400 text-xs font-mono">Sports · Management</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Tournament and player management system for badminton events with scheduling, scoring, and leaderboard features.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">HTML</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">CSS</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Database</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/-Badminton_mangement-main" target="_blank" class="inline-block text-brand-accent-mint hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 6: Smart India Hackathon -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-amber/20 hover:border-brand-accent-amber/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">Smart India Hackathon</h3>
+              <p class="text-gray-400 text-xs font-mono">Hackathon · Solutions</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Collection of innovative solutions developed during Smart India Hackathon competition addressing real-world problems.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">Python</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">Web</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">ML</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/Smart-India-Hackathon-Projects-" target="_blank" class="inline-block text-brand-accent-amber hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 7: Manhwa Platform -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-primary/20 hover:border-brand-primary/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">Manhwa Reader</h3>
+              <p class="text-gray-400 text-xs font-mono">Web · Entertainment</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Interactive Manhwa (Korean Comics) reader platform with chapter navigation, bookmarking, and reading progress tracking.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">HTML</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">CSS</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-primary px-2 py-1 rounded">JavaScript</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/MANHWA" target="_blank" class="inline-block text-brand-primary hover:text-brand-accent-blue transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+
+        <!-- Project 8: DigiPlant -->
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-blue/20 hover:border-brand-accent-blue/60 transition-all hover:-translate-y-2">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-heading text-lg text-white mb-1">DigiPlant</h3>
+              <p class="text-gray-400 text-xs font-mono">IoT · Smart Farming</p>
+            </div>
+          </div>
+          <p class="text-gray-300 text-sm mb-4 leading-relaxed">Digital agriculture platform with IoT sensors, real-time monitoring, and ML-based crop health prediction system.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">IoT</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">Python</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-blue px-2 py-1 rounded">ML</span>
+          </div>
+          <a href="https://github.com/rajuyuvaraj/digiplant" target="_blank" class="inline-block text-brand-accent-blue hover:text-brand-accent-mint transition-colors font-mono text-xs">
+            View on GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="py-24 px-6 border-t border-brand-accent-blue/10 text-center">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-heading text-4xl md:text-5xl mb-6">Interested in Building Together?</h2>
+      <p class="text-gray-400 text-lg mb-10">Let's collaborate on your next AI/ML or web development project</p>
+      <a href="Landing page..html#contact" class="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-brand-accent-blue to-brand-accent-mint text-brand-dark font-heading font-bold rounded-xl hover:scale-105 hover:shadow-[0_20px_50px_rgba(80,180,255,0.3)] transition-all duration-300">
+        <span>Get in Touch</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-gray-700">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div>
+        <p class="font-heading text-xl mb-2">YM_</p>
+        <p class="font-mono text-sm text-gray-500">AI/ML Developer & Full-Stack Builder</p>
+      </div>
+      <div class="flex gap-8 font-mono text-xs uppercase text-gray-500">
+        <a href="Landing page..html#experience" class="hover:text-brand-accent-blue transition-colors">Experience</a>
+        <a href="#" class="hover:text-brand-accent-blue transition-colors">GitHub</a>
+        <a href="#" class="hover:text-brand-accent-blue transition-colors">LinkedIn</a>
+      </div>
+      <div class="text-gray-600 font-mono text-xs">
+        © 2026 · Built with precision by Yuva Raj M
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cursor Script -->
+  <script data-purpose="mobile-menu-toggle">
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn-project');
+    const mobileMenu = document.getElementById('mobile-menu-project');
+
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close menu when a link is clicked
+      const menuLinks = mobileMenu.querySelectorAll('a');
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+  </script>
+  <script data-purpose="custom-cursor">
+    const cursor = document.getElementById('cursor');
+    const cursorGlow = document.getElementById('cursor-glow');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    });
+
+    const interactiveElements = document.querySelectorAll('a, button, input, textarea, [role="button"]');
+    interactiveElements.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(0.5)';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        cursorGlow.style.width = '600px';
+        cursorGlow.style.height = '600px';
+      });
+
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursorGlow.style.width = '400px';
+        cursorGlow.style.height = '400px';
+      });
+    });
+  </script>
+
+  <!-- GSAP Animations -->
+  <script data-purpose="scroll-animations">
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animate project sections on scroll
+    document.querySelectorAll('.grid').forEach((grid) => {
+      gsap.fromTo(grid,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1, y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          }
+        }
+      );
+    });
+  </script>
+</body>
+</html>
