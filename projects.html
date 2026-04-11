@@ -12,8 +12,8 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <!-- GSAP Animation Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
   <script>
     tailwind.config = {
       theme: {
@@ -22,7 +22,7 @@
             'brand-dark': '#080c14',
             'brand-accent-blue': '#50b4ff',
             'brand-accent-mint': '#50ffa0',
-            'brand-accent-amber': '#ffb450',
+            'brand-accent-mint': '#ffb450',
             'brand-primary': '#b452ff',
           },
           fontFamily: {
@@ -54,7 +54,7 @@
     }
 
     /* Custom Cursor */
-    #cursor-glow {
+    #cursor-ring-active {
       width: 400px;
       height: 400px;
       background: radial-gradient(circle, rgba(180, 82, 255, 0.15) 0%, rgba(8, 12, 20, 0) 70%);
@@ -89,6 +89,11 @@
       z-index: 10000;
       transform: translate(-50%, -50%) scale(1);
       transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (pointer: coarse) {
+      #cursor, #cursor-ring, #cursor-ring-active { display: none !important; }
+      body { cursor: auto !important; }
     }
 
     /* Enhanced Glassmorphism */
@@ -143,8 +148,9 @@
   </style>
 </head>
 <body>
-  <!-- Cursor Elements -->
-  <div id="cursor-glow"></div>
+  <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:p-4 focus:bg-brand-dark focus:text-white focus:z-[9999]">Skip to main content</a>
+<!-- Cursor Elements -->
+  <div id="cursor-ring-active"></div>
   <div id="cursor"></div>
   <div id="cursor-ring"></div>
 
@@ -199,7 +205,7 @@
   <div class="grid-bg fixed inset-0 pointer-events-none -z-10"></div>
 
   <!-- Projects Section -->
-  <section class="py-24 px-6">
+  <section id="main-content" class="py-24 px-6">
     <div class="max-w-6xl mx-auto">
       <!-- Project 1: Exam Wall -->
       <div id="exam-wall" class="grid md:grid-cols-2 gap-8 md:gap-12 items-center mb-20 md:mb-32 py-12 md:py-16 border-b border-brand-accent-blue/10">
@@ -483,7 +489,7 @@
         </div>
 
         <!-- Project 2: YouTube Clone -->
-        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-amber/20 hover:border-brand-accent-amber/60 transition-all hover:-translate-y-2">
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-mint/20 hover:border-brand-accent-mint/60 transition-all hover:-translate-y-2">
           <div class="flex items-start justify-between mb-3">
             <div>
               <h3 class="font-heading text-lg text-white mb-1">YouTube Clone</h3>
@@ -492,11 +498,11 @@
           </div>
           <p class="text-gray-300 text-sm mb-4 leading-relaxed">Full-featured YouTube clone with video browsing, search, and streaming capabilities using modern web technologies.</p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">JavaScript</span>
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">HTML/CSS</span>
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">API Integration</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">JavaScript</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">HTML/CSS</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">API Integration</span>
           </div>
-          <a href="https://github.com/rajuyuvaraj/youtube-clone" target="_blank" class="inline-block text-brand-accent-amber hover:text-brand-accent-blue transition-colors font-mono text-xs">
+          <a href="https://github.com/rajuyuvaraj/youtube-clone" target="_blank" class="inline-block text-brand-accent-mint hover:text-brand-accent-blue transition-colors font-mono text-xs">
             View on GitHub →
           </a>
         </div>
@@ -559,7 +565,7 @@
         </div>
 
         <!-- Project 6: Smart India Hackathon -->
-        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-amber/20 hover:border-brand-accent-amber/60 transition-all hover:-translate-y-2">
+        <div class="group project-card glass-card p-6 rounded-xl border border-brand-accent-mint/20 hover:border-brand-accent-mint/60 transition-all hover:-translate-y-2">
           <div class="flex items-start justify-between mb-3">
             <div>
               <h3 class="font-heading text-lg text-white mb-1">Smart India Hackathon</h3>
@@ -568,11 +574,11 @@
           </div>
           <p class="text-gray-300 text-sm mb-4 leading-relaxed">Collection of innovative solutions developed during Smart India Hackathon competition addressing real-world problems.</p>
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">Python</span>
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">Web</span>
-            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-amber px-2 py-1 rounded">ML</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Python</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">Web</span>
+            <span class="text-xs font-mono bg-brand-dark/50 text-brand-accent-mint px-2 py-1 rounded">ML</span>
           </div>
-          <a href="https://github.com/rajuyuvaraj/Smart-India-Hackathon-Projects-" target="_blank" class="inline-block text-brand-accent-amber hover:text-brand-accent-blue transition-colors font-mono text-xs">
+          <a href="https://github.com/rajuyuvaraj/Smart-India-Hackathon-Projects-" target="_blank" class="inline-block text-brand-accent-mint hover:text-brand-accent-blue transition-colors font-mono text-xs">
             View on GitHub →
           </a>
         </div>
@@ -641,11 +647,11 @@
       </div>
       <div class="flex gap-8 font-mono text-xs uppercase text-gray-500">
         <a href="index.html#experience" class="hover:text-brand-accent-blue transition-colors">Experience</a>
-        <a href="#" class="hover:text-brand-accent-blue transition-colors">GitHub</a>
-        <a href="#" class="hover:text-brand-accent-blue transition-colors">LinkedIn</a>
+        <a href="#" class="hover:text-brand-accent-blue transition-colors active:scale-95">GitHub</a>
+        <a href="#" class="hover:text-brand-accent-blue transition-colors active:scale-95">LinkedIn</a>
       </div>
       <div class="text-gray-600 font-mono text-xs">
-        © 2026 · Built with precision by Yuva Raj M
+        &copy; 2025 · Built with precision by Yuva Raj M
       </div>
     </div>
   </footer>
@@ -672,14 +678,14 @@
   </script>
   <script data-purpose="custom-cursor">
     const cursor = document.getElementById('cursor');
-    const cursorGlow = document.getElementById('cursor-glow');
+    const cursorRingActive = document.getElementById('cursor-ring-active');
     const cursorRing = document.getElementById('cursor-ring');
 
     document.addEventListener('mousemove', (e) => {
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
-      cursorGlow.style.left = e.clientX + 'px';
-      cursorGlow.style.top = e.clientY + 'px';
+      cursorRingActive.style.left = e.clientX + 'px';
+      cursorRingActive.style.top = e.clientY + 'px';
       cursorRing.style.left = e.clientX + 'px';
       cursorRing.style.top = e.clientY + 'px';
     });
@@ -689,15 +695,15 @@
       el.addEventListener('mouseenter', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(0.5)';
         cursorRing.style.transform = 'translate(-50%, -50%) scale(1.5)';
-        cursorGlow.style.width = '600px';
-        cursorGlow.style.height = '600px';
+        cursorRingActive.style.width = '600px';
+        cursorRingActive.style.height = '600px';
       });
 
       el.addEventListener('mouseleave', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(1)';
         cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
-        cursorGlow.style.width = '400px';
-        cursorGlow.style.height = '400px';
+        cursorRingActive.style.width = '400px';
+        cursorRingActive.style.height = '400px';
       });
     });
   </script>

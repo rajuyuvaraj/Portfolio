@@ -12,8 +12,8 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <!-- GSAP Animation Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
   <!-- Instagram Embed Script -->
   <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
   <script>
@@ -24,7 +24,7 @@
             'brand-dark': '#080c14',
             'brand-accent-blue': '#50b4ff',
             'brand-accent-mint': '#50ffa0',
-            'brand-accent-amber': '#ffb450',
+            'brand-accent-mint': '#ffb450',
             'brand-primary': '#b452ff',
           },
           fontFamily: {
@@ -56,7 +56,7 @@
     }
 
     /* Custom Cursor */
-    #cursor-glow {
+    #cursor-ring-active {
       width: 400px;
       height: 400px;
       background: radial-gradient(circle, rgba(180, 82, 255, 0.15) 0%, rgba(8, 12, 20, 0) 70%);
@@ -91,6 +91,11 @@
       z-index: 10000;
       transform: translate(-50%, -50%) scale(1);
       transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (pointer: coarse) {
+      #cursor, #cursor-ring, #cursor-ring-active { display: none !important; }
+      body { cursor: auto !important; }
     }
 
     /* Enhanced Glassmorphism */
@@ -186,8 +191,9 @@
   </style>
 </head>
 <body>
-  <!-- Cursor Elements -->
-  <div id="cursor-glow"></div>
+  <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:p-4 focus:bg-brand-dark focus:text-white focus:z-[9999]">Skip to main content</a>
+<!-- Cursor Elements -->
+  <div id="cursor-ring-active"></div>
   <div id="cursor"></div>
   <div id="cursor-ring"></div>
 
@@ -230,7 +236,7 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="py-12 md:py-16 px-4 md:px-6 text-center border-b border-brand-accent-blue/10">
+  <section id="main-content" class="py-12 md:py-16 px-4 md:px-6 text-center border-b border-brand-accent-blue/10">
     <div class="max-w-4xl mx-auto">
       <span class="font-mono text-brand-accent-mint tracking-widest text-xs md:text-sm uppercase">// Hobbies & Gallery</span>
       <h1 class="font-heading text-3xl sm:text-4xl md:text-7xl mt-3 md:mt-4 mb-4 md:mb-6">Life Beyond Code</h1>
@@ -345,7 +351,7 @@
         <p class="text-gray-400 text-sm">Cricket, badminton, and fitness</p>
       </div>
 
-      <div class="glass-card p-6 rounded-xl border border-brand-accent-amber/20 text-center">
+      <div class="glass-card p-6 rounded-xl border border-brand-accent-mint/20 text-center">
         <div class="text-4xl mb-3">🎬</div>
         <h3 class="font-heading text-lg mb-2">Movies & Cinema</h3>
         <p class="text-gray-400 text-sm">Film analysis and cinematography</p>
@@ -391,10 +397,10 @@
       <div class="flex gap-8 font-mono text-xs uppercase text-gray-500">
         <a href="index.html" class="hover:text-brand-accent-blue transition-colors">Portfolio</a>
         <a href="projects.html" class="hover:text-brand-accent-blue transition-colors">Projects</a>
-        <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="hover:text-brand-accent-blue transition-colors">Instagram</a>
+        <a href="https://www.instagram.com/random_stories011?igsh=MnUwdW1ja25nenF5" target="_blank" class="hover:text-brand-accent-blue transition-colors active:scale-95">Instagram</a>
       </div>
       <div class="text-gray-600 font-mono text-xs">
-        © 2026 · Yuva Raj M
+        &copy; 2025 · Yuva Raj M
       </div>
     </div>
   </footer>
@@ -421,14 +427,14 @@
   </script>
   <script data-purpose="custom-cursor">
     const cursor = document.getElementById('cursor');
-    const cursorGlow = document.getElementById('cursor-glow');
+    const cursorRingActive = document.getElementById('cursor-ring-active');
     const cursorRing = document.getElementById('cursor-ring');
 
     document.addEventListener('mousemove', (e) => {
       cursor.style.left = e.clientX + 'px';
       cursor.style.top = e.clientY + 'px';
-      cursorGlow.style.left = e.clientX + 'px';
-      cursorGlow.style.top = e.clientY + 'px';
+      cursorRingActive.style.left = e.clientX + 'px';
+      cursorRingActive.style.top = e.clientY + 'px';
       cursorRing.style.left = e.clientX + 'px';
       cursorRing.style.top = e.clientY + 'px';
     });
@@ -438,15 +444,15 @@
       el.addEventListener('mouseenter', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(0.5)';
         cursorRing.style.transform = 'translate(-50%, -50%) scale(1.5)';
-        cursorGlow.style.width = '600px';
-        cursorGlow.style.height = '600px';
+        cursorRingActive.style.width = '600px';
+        cursorRingActive.style.height = '600px';
       });
 
       el.addEventListener('mouseleave', () => {
         cursor.style.transform = 'translate(-50%, -50%) scale(1)';
         cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
-        cursorGlow.style.width = '400px';
-        cursorGlow.style.height = '400px';
+        cursorRingActive.style.width = '400px';
+        cursorRingActive.style.height = '400px';
       });
     });
   </script>
