@@ -146,8 +146,19 @@
       }
     }
   </style>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.85em' font-size='75' font-family='monospace' font-weight='800' fill='%2350b4ff'>YM_</text></svg>">
 </head>
-<body>
+<body>\n
+  <!-- Page Transition & Preloader -->
+  <div id="page-transition" class="fixed inset-0 z-[100000] bg-brand-dark flex items-center justify-center transition-opacity duration-500">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-12 h-12 rounded-full border-4 border-brand-accent-blue/20 border-t-brand-accent-blue animate-spin"></div>
+      <p class="font-mono text-brand-accent-blue text-sm tracking-widest animate-pulse">LOADING</p>
+    </div>
+  </div>
+
   <a href="#main-content" class="skip-link sr-only focus:not-sr-only focus:absolute focus:p-4 focus:bg-brand-dark focus:text-white focus:z-[9999]">Skip to main content</a>
 <!-- Cursor Elements -->
   <div id="cursor-ring-active"></div>
@@ -727,6 +738,56 @@
           }
         }
       );
+    });
+  </script>
+
+  <!-- Page Transition Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Fade out on load
+      window.addEventListener('load', () => {
+        const overlay = document.getElementById('page-transition');
+        if(overlay) {
+          overlay.style.opacity = '0';
+          overlay.style.pointerEvents = 'none';
+          setTimeout(() => overlay.remove(), 500); 
+        }
+      });
+
+      // Simple fallback just in case window.load takes too long
+      setTimeout(() => {
+        const overlay = document.getElementById('page-transition');
+        if(overlay) {
+          overlay.style.opacity = '0';
+          overlay.style.pointerEvents = 'none';
+          setTimeout(() => overlay.remove(), 500); 
+        }
+      }, 3000);
+
+      // Fade in on exit to internal HTML pages
+      document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          const target = link.getAttribute('target');
+          
+          // Only animate for links going to other internal HTML pages
+          if (href && (href === 'index.html' || href === 'projects.html' || href === 'hobbies.html') && target !== '_blank' && !href.startsWith('#')) {
+            e.preventDefault();
+            // Re-create overlay for exit
+            const exitOverlay = document.createElement('div');
+            exitOverlay.className = 'fixed inset-0 z-[100000] bg-brand-dark opacity-0 transition-opacity duration-500 pointer-events-none';
+            document.body.appendChild(exitOverlay);
+            
+            // Trigger reflow
+            void exitOverlay.offsetWidth;
+            exitOverlay.style.opacity = '1';
+            
+            setTimeout(() => {
+              window.location.href = href;
+            }, 500);
+          }
+        });
+      });
     });
   </script>
 </body>
